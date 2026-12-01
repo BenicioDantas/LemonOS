@@ -21,6 +21,16 @@ LFS=${LFS:-/mnt/lfs}
 ISO_DIR=${ISO_DIR:-/home/paula/pitayaos/build/iso}
 OUTPUT_ISO=${OUTPUT_ISO:-/home/paula/pitayaos/pitayaos-${PITAYAOS_VERSION}-x86_64.iso}
 
+# Try to load disk UUIDs
+DISK_INFO_FILE="/tmp/pitayaos-disk-info.sh"
+ROOT_UUID=""
+EFI_UUID=""
+BOOT_UUID=""
+if [[ -f "$DISK_INFO_FILE" ]]; then
+    source "$DISK_INFO_FILE"
+    info "Carregado UUIDs do disco: ROOT=${ROOT_UUID:-none}, EFI=${EFI_UUID:-none}, BOOT=${BOOT_UUID:-none}"
+fi
+
 echo -e "${BLUE}========================================${NC}"
 echo -e "${BLUE}  PitayaOS ISO Builder                  ${NC}"
 echo -e "${BLUE}  Version: ${PITAYAOS_VERSION}                   ${NC}"
@@ -143,6 +153,8 @@ EOF
 create_grub_config() {
     info "Criando configuração do GRUB..."
 
+    local root_uuid="${ROOT_UUID:-ROOT_UUID_PLACEHOLDER}"
+
     cat > "${ISO_DIR}/boot/grub/grub.cfg" << EOF
 set timeout=5
 set default=0
@@ -170,13 +182,13 @@ fi
 
 menuentry "PitayaOS ${PITAYAOS_VERSION}" {
     echo "Carregando PitayaOS..."
-    linux /boot/vmlinuz root=UUID=ROOT_UUID_PLACEHOLDER ro quiet loglevel=3 mitigations=off nowatchdog module_blacklist=pcspkr
+    linux /boot/vmlinuz root=UUID=${root_uuid} ro quiet loglevel=3 mitigations=off nowatchdog module_blacklist=pcspkr
     initrd /boot/initramfs.img
 }
 
 menuentry "PitayaOS ${PITAYAOS_VERSION} (Recovery)" {
     echo "Carregando PitayaOS (Recovery)..."
-    linux /boot/vmlinuz root=UUID=ROOT_UUID_PLACEHOLDER ro single
+    linux /boot/vmlinuz root=UUID=${root_uuid} ro single
     initrd /boot/initramfs.img
 }
 
@@ -207,6 +219,22 @@ copy_grub_efi() {
     cp -r /usr/lib/grub/x86_64-efi/*.mod "${ISO_DIR}/boot/grub/x86_64-efi/" 2>/dev/null || true
     cp /usr/lib/grub/x86_64-efi/*.lst "${ISO_DIR}/boot/grub/x86_64-efi/" 2>/dev/null || true
     cp /usr/lib/grub/x86_64-efi/command.lst "${ISO_DIR}/boot/grub/x86_64-efi/" 2>/dev/null || true
+}
+
+# Copy GRUB BIOS files
+copy_grub_bios() {
+    info "Copiando GRUB BIOS..."
+
+    # Create i386-pc directory for BIOS boot
+    mkdir -p "${ISO_DIR}/boot/grub/i386-pc"
+
+    # Copy GRUB BIOS modules
+    if [[ -d "/usr/lib/grub/i386-pc" ]]; then
+        cp -r /usr/lib/grub/i386-pc/* "${ISO_DIR}/boot/grub/i386-pc/" 2>/dev/null || true
+        success "GRUB BIOS copiado"
+    else
+        warn "GRUB BIOS não encontrado em /usr/lib/grub/i386-pc/"
+    fi
 }
 
 # Build ISO with xorriso
@@ -255,6 +283,7 @@ main() {
     copy_boot_files
     create_grub_config
     copy_grub_efi
+    copy_grub_bios
     build_iso
     generate_checksums
 
@@ -265,7 +294,10 @@ main() {
     echo -e "${CYAN}Arquivo:${NC} ${OUTPUT_ISO}"
     echo -e "${CYAN}SHA256:${NC} $(cat "${OUTPUT_ISO}.sha256" | awk '{print $1}')"
     echo
-    echo "Para testar na VM:"
+    echo "Para testar na VM (UEFI):"
+    echo "  qemu-system-x86_64 -cdrom ${OUTPUT_ISO} -m 2G -enable-kvm -bios /usr/share/ovmf/OVMF.fd"
+    echo
+    echo "Para testar na VM (BIOS):"
     echo "  qemu-system-x86_64 -cdrom ${OUTPUT_ISO} -m 2G -enable-kvm"
     echo
     echo "Para gravar em USB:"
