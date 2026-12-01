@@ -170,14 +170,9 @@ phase_temporary_system() {
 
     local SCRIPTS_DIR="/home/paula/lemonos/scripts"
 
-    # Build core temporary system packages
-    info "Buildando coreutils..."
-    # Would call individual scripts here
-
-    info "Buildando bash..."
-    # Would call individual scripts here
-
-    # ... etc for other packages
+    # Run Chapter 7 build script
+    info "Executando Chapter 7..."
+    bash "${SCRIPTS_DIR}/build-chapter7.sh" || error "Chapter 7 falhou"
 
     success "Fase 4 concluída: Temporary system pronto"
 }
@@ -189,7 +184,25 @@ phase_temporary_system() {
 phase_final_lfs() {
     step "Fase 5: Final LFS System (Capítulo 8)"
 
-    # systemd, dbus, util-linux, e2fsprogs, kmod, pkgconf, kernel, grub
+    local SCRIPTS_DIR="/home/paula/lemonos/scripts"
+
+    # Run Chapter 8 build script (creates chroot script)
+    info "Preparando Chapter 8..."
+    bash "${SCRIPTS_DIR}/build-chapter8.sh" || error "Chapter 8 prep falhou"
+
+    # Now we need to chroot and run the actual build
+    info "Entrando no chroot para build final..."
+    chroot "${LFS}" /usr/bin/env -i \
+        HOME=/root \
+        TERM="${TERM}" \
+        PS1='(lfs chroot) \u:\w\$ ' \
+        PATH=/usr/bin:/usr/sbin:/bin:/sbin \
+        MAKEFLAGS="-j${NPROC}" \
+        NPROC="${NPROC}" \
+        CFLAGS="-O3 -pipe -march=x86-64-v3 -mtune=generic -fstack-protector-strong -fstack-clash-protection -fcf-protection=full -D_FORTIFY_SOURCE=3" \
+        CXXFLAGS="-O3 -pipe -march=x86-64-v3 -mtune=generic -fstack-protector-strong -fstack-clash-protection -fcf-protection=full -D_FORTIFY_SOURCE=3" \
+        LDFLAGS="-Wl,-z,relro,-z,now,-z,pack-relative-relocs -Wl,--as-needed -Wl,-z,noexecstack" \
+        /bin/bash --login /sources/build-chroot.sh || error "Chapter 8 chroot build falhou"
 
     success "Fase 5 concluída: LFS final pronto"
 }
@@ -201,7 +214,18 @@ phase_final_lfs() {
 phase_system_config() {
     step "Fase 6: Configuração do Sistema (Capítulos 9-10)"
 
-    # fstab, network, locale, users, services, bootloader, initramfs
+    local SCRIPTS_DIR="/home/paula/lemonos/scripts"
+
+    # Run Chapter 9-10 configuration inside chroot
+    info "Configurando sistema (Capítulos 9-10)..."
+    chroot "${LFS}" /usr/bin/env -i \
+        HOME=/root \
+        TERM="${TERM}" \
+        PS1='(lfs chroot) \u:\w\$ ' \
+        PATH=/usr/bin:/usr/sbin:/bin:/sbin \
+        MAKEFLAGS="-j${NPROC}" \
+        NPROC="${NPROC}" \
+        /bin/bash --login -c "cd /sources && bash ${SCRIPTS_DIR}/build-chapter9-10.sh" || error "Chapter 9-10 config falhou"
 
     success "Fase 6 concluída: Sistema configurado"
 }
