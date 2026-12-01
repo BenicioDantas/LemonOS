@@ -1,0 +1,109 @@
+# LemonOS .gitignore
+# Build artifacts and generated files
+
+# Build directories
+/build/
+/build-logs/
+/lfs-sources/
+
+# Overlay directories (generated during build)
+/overlays/
+
+# Temporary files
+/tmp/
+*.tmp
+*.temp
+*.log
+
+# IDE and editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+*.bak
+
+# OS-specific files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Package manager cache
+*.deb
+*.rpm
+*.pkg.tar.*
+*.apk
+*.snap
+*.flatpak
+
+# Compressed archives
+*.tar
+*.tar.gz
+*.tar.xz
+*.tar.zst
+*.tgz
+*.zip
+*.rar
+*.7z
+
+# ISO images
+*.iso
+*.img
+
+# Database files
+*.db
+*.sqlite
+*.sqlite3
+
+# Key and certificate files
+*.key
+*.pem
+*.crt
+*.csr
+*.p12
+*.pfx
+
+# Environment and config files (local overrides)
+/configs/local/
+/configs/build.conf.local
+/configs/versions.conf.local
+*.local
+*.local.*
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Node.js
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Test coverage
+coverage/
+.nyc_output/
+
+# Build tool outputs
+dist/
+build/
+target/
+*.o
+*.so
+*.a
+*.dll
+*.exe
+
+# Editor backup files
+*~
+*.bak
+*.orig
+*.rej
+
+# Log files
+*.log
+logs/
+*.err
+*.out
