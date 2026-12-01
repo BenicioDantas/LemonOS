@@ -1,4 +1,4 @@
-# LemonOS Architecture
+# PitayaOS Architecture
 
 **Version**: 0.1.0-alpha  
 **Last Updated**: 2024-12-01
@@ -22,7 +22,7 @@
 
 ## System Overview
 
-LemonOS follows a **monolithic kernel with modular userspace** architecture, built entirely from source using Linux From Scratch methodology.
+PitayaOS follows a **monolithic kernel with modular userspace** architecture, built entirely from source using Linux From Scratch methodology.
 
 ```
 ┌─────────────────────────────────────────────────────────────┐
@@ -93,7 +93,7 @@ LemonOS follows a **monolithic kernel with modular userspace** architecture, bui
 ### Bootloader Configuration
 
 - **GRUB 2.12** with themes support
-- **UEFI**: `/boot/efi/EFI/lemonos/grubx64.efi`
+- **UEFI**: `/boot/efi/EFI/pitayaos/grubx64.efi`
 - **BIOS**: `/boot/grub/i386-pc/core.img`
 - **Kernel parameters** (optimized):
   ```
@@ -124,7 +124,7 @@ LemonOS follows a **monolithic kernel with modular userspace** architecture, bui
 │   └── initramfs-6.10.x.img
 ├── dev/               # Device nodes (devtmpfs)
 ├── etc/               # System configuration
-│   ├── lemonos/       # LemonOS-specific configs
+│   ├── pitayaos/      # PitayaOS-specific configs
 │   ├── systemd/
 │   ├── X11/
 │   ├── lightdm/
@@ -243,7 +243,7 @@ graphical.target
 
 ## Service Management
 
-### LemonOS Service Categories
+### PitayaOS Service Categories
 
 ```
 ┌────────────────────────────────────────────────────────────┐
@@ -261,17 +261,17 @@ graphical.target
 
 ### Service Templates
 
-**Custom LemonOS Service** (`/etc/systemd/system/lemonos-firstboot.service`):
+**Custom PitayaOS Service** (`/etc/systemd/system/pitayaos-firstboot.service`):
 ```ini
 [Unit]
-Description=LemonOS First Boot Setup
-ConditionPathExists=!/etc/lemonos/configured
+Description=PitayaOS First Boot Setup
+ConditionPathExists=!/etc/pitayaos/configured
 After=network-online.target
 Wants=network-online.target
 
 [Service]
 Type=oneshot
-ExecStart=/usr/lib/lemonos/firstboot.sh
+ExecStart=/usr/lib/pitayaos/firstboot.sh
 RemainAfterExit=yes
 
 [Install]
@@ -288,7 +288,7 @@ WantedBy=multi-user.target
 - Version manifest in `configs/versions.conf`
 - No binary package manager yet
 
-### Future: Lemon Package Manager (LPM)
+### Future: Pitaya Package Manager (PPM)
 
 **Architecture:**
 ```
@@ -305,7 +305,7 @@ WantedBy=multi-user.target
 
 **Repository Structure:**
 ```
-lemonos-repo/
+pitayaos-repo/
 ├── core/           # Base system packages
 ├── desktop/        # XFCE + apps
 ├── extra/          # Additional software
@@ -338,17 +338,17 @@ lemonos-repo/
 └────────────────────────────────────────────────────────────┘
 ```
 
-### LemonOS XFCE Customizations
+### PitayaOS XFCE Customizations
 
 | Component | Customization |
 |-----------|---------------|
-| **Theme** | Custom GTK3/4 theme "Sicilian-Lemon" |
-| **Icons** | Papirus-Lemon (Papirus base + yellow accents) |
+| **Theme** | Custom GTK3/4 theme "Dragonfruit-Pitaya" |
+| **Icons** | Papirus-Pitaya (Papirus base + pink accents) |
 | **Panel** | Centered, minimal, auto-hide option |
-| **Desktop** | No icons by default; wallpaper: lemon gradient |
+| **Desktop** | No icons by default; wallpaper: pitaya gradient |
 | **Window Manager** | Rounded corners, subtle shadows |
-| **Terminal** | Transparent background, Lemon color scheme |
-| **Notifications** | Top-right, lemon accent, 5s timeout |
+| **Terminal** | Transparent background, Pitaya color scheme |
+| **Notifications** | Top-right, pitaya accent, 5s timeout |
 | **App Finder** | Full-screen overlay (rofi-style) |
 
 ---
@@ -358,7 +358,7 @@ lemonos-repo/
 ### Kernel Hardening
 
 ```bash
-# /etc/sysctl.d/99-lemonos-hardening.conf
+# /etc/sysctl.d/99-pitayaos-hardening.conf
 kernel.dmesg_restrict = 1
 kernel.kptr_restrict = 2
 kernel.perf_event_paranoid = 3
@@ -454,7 +454,7 @@ LIGHTDM_VER=1.32.0
 ### Parallel Build Optimization
 
 ```bash
-# /etc/profile.d/lemonos-build.sh
+# /etc/profile.d/pitayaos-build.sh
 export MAKEFLAGS="-j$(nproc)"
 export NINJAFLAGS="-j$(nproc)"
 ```
@@ -467,31 +467,31 @@ export NINJAFLAGS="-j$(nproc)"
 
 ```
 Priority (high → low):
-1. /etc/lemonos/local/     # Machine-specific (gitignored)
-2. /etc/lemonos/           # LemonOS defaults
-3. /etc/                   # Package defaults
-4. /usr/lib/               # Upstream defaults
+1. /etc/pitayaos/local/     # Machine-specific (gitignored)
+2. /etc/pitayaos/           # PitayaOS defaults
+3. /etc/                    # Package defaults
+4. /usr/lib/                # Upstream defaults
 ```
 
 ### Key Configuration Files
 
 | File | Purpose | Managed By |
 |------|---------|------------|
-| `/etc/os-release` | OS identification | LemonOS |
-| `/etc/lemonos/version` | LemonOS version | Build script |
-| `/etc/lemonos/profile` | Build profile (minimal/desktop) | Build script |
-| `/etc/sysctl.d/99-lemonos.conf` | Kernel parameters | LemonOS |
-| `/etc/systemd/system.conf` | systemd global config | LemonOS |
-| `/etc/environment` | Global environment | LemonOS |
-| `/etc/profile.d/lemonos.sh` | Shell initialization | LemonOS |
-| `/etc/pacman.conf` → N/A | (LPM will have own config) | - |
+| `/etc/os-release` | OS identification | PitayaOS |
+| `/etc/pitayaos/version` | PitayaOS version | Build script |
+| `/etc/pitayaos/profile` | Build profile (minimal/desktop) | Build script |
+| `/etc/sysctl.d/99-pitayaos.conf` | Kernel parameters | PitayaOS |
+| `/etc/systemd/system.conf` | systemd global config | PitayaOS |
+| `/etc/environment` | Global environment | PitayaOS |
+| `/etc/profile.d/pitayaos.sh` | Shell initialization | PitayaOS |
+| `/etc/pacman.conf` → N/A | (PPM will have own config) | - |
 
 ### Configuration Validation
 
 ```bash
 # scripts/validate-config.sh
 #!/bin/bash
-# Validates all LemonOS configs before deployment
+# Validates all PitayaOS configs before deployment
 check_os_release() { ... }
 check_fstab() { ... }
 check_grub() { ... }

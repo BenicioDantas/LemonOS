@@ -1,8 +1,8 @@
-# LemonOS Kernel Configuration - Ultra Optimized
+# PitayaOS Kernel Configuration - Ultra Optimized
 # Version: 6.10.5 (LTS)
 # Target: x86_64 | RAM: <2GB idle | Boot: <30s | Security: Hardened
 #
-# Philosophy: MINIMAL - only what's needed for LemonOS (XFCE, PipeWire, NetworkManager)
+# Philosophy: MINIMAL - only what's needed for PitayaOS (XFCE, PipeWire, NetworkManager)
 # No debugging, no tracing, no bloat, no legacy cruft
 #
 # Generated for: Linux 6.10.x
@@ -77,10 +77,10 @@ CONFIG_CC_HAS_KCOV_SHADOW_CALL_STACK=y
 # General setup
 #
 CONFIG_INIT_ENV_ARG_LIMIT=32
-CONFIG_LOCALVERSION="-lemonos"
+CONFIG_LOCALVERSION="-pitayaos"
 CONFIG_LOCALVERSION_AUTO=y
 CONFIG_BUILD_SALT=""
-CONFIG_DEFAULT_HOSTNAME="lemonos"
+CONFIG_DEFAULT_HOSTNAME="pitayaos"
 CONFIG_SWAP=y
 CONFIG_SYSVIPC=y
 CONFIG_SYSVIPC_SYSCTL=y

@@ -1,4 +1,4 @@
-# LemonOS Development Roadmap
+# PitayaOS Development Roadmap
 
 **Version**: 0.1.0-alpha  
 **Last Updated**: 2024-12-01  
@@ -15,7 +15,7 @@
 | 2 | System Configuration | ⏳ Planned | Weeks 5-6 |
 | 3 | XFCE Desktop Environment | ⏳ Planned | Weeks 7-9 |
 | 4 | Essential Applications | ⏳ Planned | Weeks 10-12 |
-| 5 | Lemon Package Manager (LPM) | ⏳ Planned | Weeks 13-16 |
+| 5 | Pitaya Package Manager (PPM) | ⏳ Planned | Weeks 13-16 |
 | 6 | ISO Creation & Testing | ⏳ Planned | Weeks 17-18 |
 | 7 | Alpha Release | ⏳ Planned | Week 19 |
 
@@ -91,11 +91,11 @@
 - [ ] Configure kernel parameters (sysctl)
 - [ ] Set up periodic maintenance (cron/timers)
 
-### LemonOS Customizations
+### PitayaOS Customizations
 - [ ] Minimal service set (target: <50 services)
 - [ ] Optimized boot parameters
 - [ ] Custom kernel config (lean, no debug)
-- [ ] LemonOS branding (/etc/os-release, /etc/issue)
+- [ ] PitayaOS branding (/etc/os-release, /etc/issue)
 
 ---
 
@@ -103,13 +103,13 @@
 
 ### Objectives
 - [ ] Build XFCE 4.18+ from source (BLFS)
-- [ ] Configure XFCE for LemonOS branding
-- [ ] Custom theme: "Sicilian Lemon" (light/yellow accents, dark base)
-- [ ] LightDM configuration with LemonOS greeter
+- [ ] Configure XFCE for PitayaOS branding
+- [ ] Custom theme: "Dragonfruit Pitaya" (light/pink accents, dark base)
+- [ ] LightDM configuration with PitayaOS greeter
 - [ ] Panel layout: minimal, centered
 - [ ] Window manager: xfwm4 with compositing
 - [ ] File manager: Thunar with custom actions
-- [ ] Terminal: XFCE Terminal with LemonOS profile
+- [ ] Terminal: XFCE Terminal with PitayaOS profile
 
 ### Target Applications
 | Component | Package | Version |
@@ -126,9 +126,9 @@
 | Display Manager | lightdm + lightdm-gtk-greeter | 1.32+ |
 
 ### Theme Specifications
-- **Primary**: #F5D000 (Sicilian Lemon Yellow)
+- **Primary**: #E04080 (Pitaya Pink)
 - **Secondary**: #1A1A1A (Charcoal Dark)
-- **Accent**: #E8C000 (Muted Lemon)
+- **Accent**: #D02060 (Deep Pitaya)
 - **Background**: #0D0D0D (Near Black)
 - **Surface**: #1E1E1E (Elevated Dark)
 - **Text Primary**: #F5F5F5
@@ -172,7 +172,7 @@
 
 ---
 
-## Phase 5: Lemon Package Manager (LPM)
+## Phase 5: Pitaya Package Manager (PPM)
 
 ### Design Goals
 - **Simple**: Minimal commands, clear output
@@ -183,7 +183,7 @@
 
 ### Architecture
 ```
-lpm/
+ppm/
 ├── cli/              # Command-line interface
 ├── core/             # Package resolution, transaction engine
 ├── repo/             # Repository management
@@ -194,16 +194,16 @@ lpm/
 
 ### Commands (Planned)
 ```bash
-lpm install <pkg>        # Install package
-lpm remove <pkg>         # Remove package
-lpm update               # Update package database
-lpm upgrade              # Upgrade all packages
-lpm search <query>       # Search packages
-lpm info <pkg>           # Show package info
-lpm build <recipe>       # Build from source recipe
-lpm verify <pkg>         # Verify installed package
-lpm list                 # List installed packages
-lpm clean                # Clean cache
+ppm install <pkg>        # Install package
+ppm remove <pkg>         # Remove package
+ppm update               # Update package database
+ppm upgrade              # Upgrade all packages
+ppm search <query>       # Search packages
+ppm info <pkg>           # Show package info
+ppm build <recipe>       # Build from source recipe
+ppm verify <pkg>         # Verify installed package
+ppm list                 # List installed packages
+ppm clean                # Clean cache
 ```
 
 ### Package Recipe Format (YAML)
@@ -235,7 +235,7 @@ build: |
 - [ ] M4: Binary package creation/install
 - [ ] M5: Source build sandbox
 - [ ] M6: Signature verification
-- [ ] M7: Integration with LemonOS base
+- [ ] M7: Integration with PitayaOS base
 
 ---
 
@@ -268,14 +268,14 @@ build: |
 - [ ] XFCE desktop loads without errors
 - [ ] Network works (wired + wifi)
 - [ ] Essential apps launch
-- [ ] LPM installs/removes packages
+- [ ] PPM installs/removes packages
 - [ ] No critical bugs
 - [ ] Documentation complete
 
 ### Release Artifacts
-- `lemonos-0.1.0-alpha-x86_64.iso` - Bootable live/install ISO
-- `lemonos-0.1.0-alpha-x86_64.iso.sha256` - Checksum
-- `lemonos-0.1.0-alpha-x86_64.iso.sig` - GPG signature
+- `pitayaos-0.1.0-alpha-x86_64.iso` - Bootable live/install ISO
+- `pitayaos-0.1.0-alpha-x86_64.iso.sha256` - Checksum
+- `pitayaos-0.1.0-alpha-x86_64.iso.sig` - GPG signature
 - Source tarball
 - Build logs
 
@@ -284,7 +284,7 @@ build: |
 ## Future Phases (Post-Alpha)
 
 ### v0.2.0 - Beta
-- LPM fully functional with official repo
+- PPM fully functional with official repo
 - More hardware support
 - Installer improvements
 - Additional applications

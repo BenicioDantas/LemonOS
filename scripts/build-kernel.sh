@@ -1,18 +1,18 @@
 #!/usr/bin/env bash
-# LemonOS LFS - Build Linux Kernel
+# PitayaOS LFS - Build Linux Kernel
 # Capítulo 8.3 do LFS 12.2
 # Version: 0.1.0
 
 set -euo pipefail
 
 # Load versions
-source /home/paula/lemonos/configs/versions.conf
-source /home/paula/lemonos/configs/build.conf
+source /home/paula/pitayaos/configs/versions.conf
+source /home/paula/pitayaos/configs/build.conf
 
 LFS=${LFS:-/mnt/lfs}
 TOOLS=${TOOLS:-${LFS}/tools}
-LFS_SOURCES=${LFS_SOURCES:-/home/paula/lemonos/lfs-sources}
-BUILD_DIR=${BUILD_DIR:-/home/paula/lemonos/build}
+LFS_SOURCES=${LFS_SOURCES:-/home/paula/pitayaos/lfs-sources}
+BUILD_DIR=${BUILD_DIR:-/home/paula/pitayaos/build}
 
 echo "[INFO] Building Linux Kernel - Chapter 8.3"
 
@@ -20,8 +20,8 @@ echo "[INFO] Building Linux Kernel - Chapter 8.3"
 mkdir -p "${BUILD_DIR}/linux"
 cd "${BUILD_DIR}/linux"
 
-# Copy LemonOS kernel config
-cp /home/paula/lemonos/configs/kernel-config-x86_64 .config
+# Copy PitayaOS kernel config
+cp /home/paula/pitayaos/configs/kernel-config-x86_64 .config
 
 # Make olddefconfig to sync with current kernel version
 make olddefconfig
@@ -30,7 +30,7 @@ make olddefconfig
 make -j${NPROC}
 
 # Install kernel image
-cp arch/x86/boot/bzImage /boot/vmlinuz-${KERNEL_VER}-lemonos
+cp arch/x86/boot/bzImage /boot/vmlinuz-${KERNEL_VER}-pitayaos
 
 # Install modules
 make modules_install

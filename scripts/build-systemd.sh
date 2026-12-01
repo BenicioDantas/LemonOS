@@ -1,18 +1,18 @@
 #!/usr/bin/env bash
-# LemonOS LFS - Build Systemd
+# PitayaOS LFS - Build Systemd
 # Capítulo 8.21 do LFS 12.2
 # Version: 0.1.0
 
 set -euo pipefail
 
 # Load versions
-source /home/paula/lemonos/configs/versions.conf
-source /home/paula/lemonos/configs/build.conf
+source /home/paula/pitayaos/configs/versions.conf
+source /home/paula/pitayaos/configs/build.conf
 
 LFS=${LFS:-/mnt/lfs}
 TOOLS=${TOOLS:-${LFS}/tools}
-LFS_SOURCES=${LFS_SOURCES:-/home/paula/lemonos/lfs-sources}
-BUILD_DIR=${BUILD_DIR:-/home/paula/lemonos/build}
+LFS_SOURCES=${LFS_SOURCES:-/home/paula/pitayaos/lfs-sources}
+BUILD_DIR=${BUILD_DIR:-/home/paula/pitayaos/build}
 
 echo "[INFO] Building Systemd - Capítulo 8.21"
 

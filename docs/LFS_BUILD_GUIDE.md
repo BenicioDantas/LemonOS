@@ -8,7 +8,7 @@
 
 ## Overview
 
-This guide provides step-by-step instructions for building a Linux From Scratch (LFS) system that will serve as the foundation for LemonOS. The LFS book is the official reference, and this guide complements it with project-specific instructions.
+This guide provides step-by-step instructions for building a Linux From Scratch (LFS) system that will serve as the foundation for PitayaOS. The LFS book is the official reference, and this guide complements it with project-specific instructions.
 
 > **Important**: Read the [LFS Book](https://www.linuxfromscratch.org/lfs/view/12.2/) first. This guide assumes you have read and understood the basic concepts.
 
@@ -23,7 +23,7 @@ This guide provides step-by-step instructions for building a Linux From Scratch 
 7. [Final LFS System (Chapter 8)](#final-lfs-system-chapter-8)
 8. [System Configuration (Chapter 9-10)](#system-configuration-chapter-9-10)
 9. [Bootloader Configuration (Chapter 10)](#bootloader-configuration-chapter-10)
-10. [LemonOS Specifics](#lemonos-specifics)
+10. [PitayaOS Specifics](#pitayaos-specifics)
 11. [Troubleshooting](#troubleshooting)
 12. [Build Configuration](#build-configuration)
 
@@ -81,7 +81,7 @@ sudo pacman -S --needed base-devel bison flex ncurses readline \
 ## Partitioning
 
 ### 1. Target Disk Preparation
-- Use a dedicated disk or partition for LemonOS (not your host system)
+- Use a dedicated disk or partition for PitayaOS (not your host system)
 - Recommended partition scheme:
   - `/` (root): 30+ GB, ext4 or btrfs
   - `swap`: 4-8 GB, swap
@@ -114,7 +114,7 @@ sudo mkdir -p /mnt/lfs  # Temporary mount point
 
 ### 1. Download LFS Sources
 ```bash
-cd /home/paula/lemonos/lfs-sources
+cd /home/paula/pitayaos/lfs-sources
 wget https://www.linuxfromscratch.org/lfs/view/12.2/lfs-12.2.0.tar.xz
 wget https://www.linuxfromscratch.org/blfs/view/12.2/blfs-12.2.0.tar.xz
 
@@ -257,10 +257,10 @@ Example `/etc/fstab` for LFS:
 
 ### 2. Set Up Hostname and Hosts
 ```bash
-echo "lemonos" > /mnt/lfs/etc/hostname
+echo "pitayaos" > /mnt/lfs/etc/hostname
 cat << EOF > /mnt/lfs/etc/hosts
 127.0.0.1   localhost
-127.0.1.1   lemonos.localdomain lemonos
+127.0.1.1   pitayaos.localdomain pitayaos
 EOF
 ```
 
@@ -279,7 +279,7 @@ echo "America/New_York" > /mnt/lfs/etc/timezone
 ### 4. Create User Accounts
 Follow LFS instructions to create users and groups.
 
-### 5. Configure Systemd (LemonOS Specifics)
+### 5. Configure Systemd (PitayaOS Specifics)
 - Set up minimal systemd configuration
 - Enable essential services:
   - systemd-journald
@@ -293,13 +293,13 @@ Follow LFS instructions to create users and groups.
 
 ### 1. Install GRUB
 Follow LFS instructions for GRUB installation:
-- For UEFI: install to `/boot/efi/EFI/lemonos/grubx64.efi`
+- For UEFI: install to `/boot/efi/EFI/pitayaos/grubx64.efi`
 - For BIOS: install to `/boot/grub/i386-pc/core.img`
 
 ### 2. Configure GRUB
-Example `/etc/grub.d/40_custom` for LemonOS:
+Example `/etc/grub.d/40_custom` for PitayaOS:
 ```bash
-menuentry "LemonOS" {
+menuentry "PitayaOS" {
     insmod part_gpt
     insmod ext2
     set root='hd0,1'
@@ -308,7 +308,7 @@ menuentry "LemonOS" {
 }
 ```
 
-## LemonOS Specifics
+## PitayaOS Specifics
 
 ### 1. Kernel Configuration
 - Enable required drivers:
@@ -332,17 +332,17 @@ menuentry "LemonOS" {
 - Include essential tools:
   - `busybox`, `udev`, `systemd`, `cryptsetup`, `fsck`, `lsblk`, `blkid`
 
-### 3. LemonOS Branding
+### 3. PitayaOS Branding
 - Set `/etc/os-release`:
   ```
-  NAME="LemonOS"
+  NAME="PitayaOS"
   VERSION="0.1.0-alpha"
-  ID=lemonos
+  ID=pitayaos
   ID_LIKE=debian
-  PRETTY_NAME="LemonOS 0.1.0-alpha"
+  PRETTY_NAME="PitayaOS 0.1.0-alpha"
   VERSION_ID="0.1.0"
-  ANSI_COLOR="yellow"
-  LOGO="lemon.png"
+  ANSI_COLOR="magenta"
+  LOGO="pitaya.png"
   ```
 - Create custom theme for LightDM and XFCE
 
@@ -407,9 +407,9 @@ Create build scripts in `/scripts/build/`:
 ### 3. Build Environment Setup
 ```bash
 # Create necessary directories
-mkdir -p /home/paula/lemonos/build/{tools,temporary,final}
-mkdir -p /home/paula/lemonos/lfs-sources
-mkdir -p /home/paula/lemonos/configs
+mkdir -p /home/paula/pitayaos/build/{tools,temporary,final}
+mkdir -p /home/paula/pitayaos/lfs-sources
+mkdir -p /home/paula/pitayaos/configs
 ```
 
 ### 4. Git Ignore Rules
@@ -464,4 +464,4 @@ Thumbs.db
 - [FHS 3.0 Specification](https://refspecs.linuxfoundation.org/fhs.shtml)
 - [systemd Documentation](https://systemd.io/)
 - [XFCE Documentation](https://docs.xfce.org/)
-- [LemonOS Architecture Documentation](docs/ARCHITECTURE.md)
+- [PitayaOS Architecture Documentation](docs/ARCHITECTURE.md)

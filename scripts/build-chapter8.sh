@@ -1,17 +1,17 @@
 #!/usr/bin/env bash
-# LemonOS LFS - Chapter 8: Final LFS System
+# PitayaOS LFS - Chapter 8: Final LFS System
 # Builds all packages for the final system inside chroot
 # Version: 0.1.0
 
 set -euo pipefail
 
-source /home/paula/lemonos/configs/versions.conf
-source /home/paula/lemonos/configs/build.conf
+source /home/paula/pitayaos/configs/versions.conf
+source /home/paula/pitayaos/configs/build.conf
 
 LFS=${LFS:-/mnt/lfs}
 TOOLS=${TOOLS:-${LFS}/tools}
-LFS_SOURCES=${LFS_SOURCES:-/home/paula/lemonos/lfs-sources}
-BUILD_DIR=${BUILD_DIR:-/home/paula/lemonos/build}
+LFS_SOURCES=${LFS_SOURCES:-/home/paula/pitayaos/lfs-sources}
+BUILD_DIR=${BUILD_DIR:-/home/paula/pitayaos/build}
 
 info() { echo -e "\033[0;32m[INFO]\033[0m $1"; }
 error() { echo -e "\033[0;31m[ERROR]\033[0m $1"; exit 1; }
@@ -70,8 +70,8 @@ cat > "${LFS}/sources/build-chroot.sh" << 'CHROOT_SCRIPT'
 #!/usr/bin/env bash
 set -euo pipefail
 
-source /home/paula/lemonos/configs/versions.conf
-source /home/paula/lemonos/configs/build.conf
+source /home/paula/pitayaos/configs/versions.conf
+source /home/paula/pitayaos/configs/build.conf
 
 info() { echo -e "\033[0;32m[INFO]\033[0m $1"; }
 error() { echo -e "\033[0;31m[ERROR]\033[0m $1"; exit 1; }

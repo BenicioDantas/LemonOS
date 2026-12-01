@@ -1,18 +1,18 @@
-# LemonOS
+# PitayaOS
 
-**LemonOS** is an independent Linux distribution built from scratch using **Linux From Scratch (LFS)** methodology. Designed for performance, lightweight footprint, and simplicity with a minimalist, elegant visual identity inspired by the Sicilian lemon.
+**PitayaOS** is an independent Linux distribution built from scratch using **Linux From Scratch (LFS)** methodology. Designed for performance, lightweight footprint, and simplicity with a minimalist, elegant visual identity inspired by the dragon fruit (pitaya).
 
 ## Overview
 
 | Property | Value |
 |----------|-------|
-| **Name** | LemonOS |
+| **Name** | PitayaOS |
 | **Version** | 0.1.0-alpha |
 | **Kernel** | Linux |
 | **Base** | Linux From Scratch (LFS) |
 | **Architecture** | x86_64 |
 | **Desktop Environment** | XFCE (customized) |
-| **Package Manager** | Lemon Package Manager (LPM) - planned |
+| **Package Manager** | Pitaya Package Manager (PPM) - planned |
 
 ## Design Goals
 
@@ -21,16 +21,16 @@
 - **Minimal Processes**: Few background services
 - **Stability**: Rock-solid, reproducible builds
 - **Essential Applications**: Curated default software selection
-- **Future**: Custom package manager (LPM)
+- **Future**: Custom package manager (PPM)
 
 ## Project Structure
 
 ```
-lemonos/
+pitayaos/
 ├── docs/              # Documentation
 ├── scripts/           # Build and automation scripts
 ├── configs/           # System configuration files
-├── packages/          # Package definitions (future LPM)
+├── packages/          # Package definitions (future PPM)
 ├── build/             # Build artifacts (gitignored)
 ├── src/               # Source code for custom tools
 ├── tools/             # Build tools and utilities
@@ -65,7 +65,7 @@ lemonos/
 
 ```bash
 # Clone and enter the project
-cd lemonos
+cd pitayaos
 
 # Run environment verification
 ./scripts/verify-environment.sh

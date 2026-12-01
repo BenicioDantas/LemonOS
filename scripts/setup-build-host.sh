@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# LemonOS Build Host Setup - Optimized for Speed
+# PitayaOS Build Host Setup - Optimized for Speed
 # Instala dependências no Ubuntu/Debian com foco em performance
 # Version: 0.1.0
 
@@ -13,7 +13,7 @@ NC='\033[0m'
 
 print_header() {
     echo -e "${BLUE}========================================${NC}"
-    echo -e "${BLUE}  LemonOS Build Host Setup             ${NC}"
+    echo -e "${BLUE}  PitayaOS Build Host Setup             ${NC}"
     echo -e "${BLUE}  Otimizado para Máximo Desempenho     ${NC}"
     echo -e "${BLUE}========================================${NC}"
     echo
@@ -80,9 +80,9 @@ success "MAKEFLAGS configurado para -j${NPROC}"
 
 # Set compiler flags for performance
 info "Configurando flags do compilador otimizadas..."
-cat > /etc/profile.d/lemonos-compiler-flags.sh << 'EOF'
-# LemonOS Compiler Flags - Optimized for Speed
-# These flags are applied when building LemonOS
+cat > /etc/profile.d/pitayaos-compiler-flags.sh << 'EOF'
+# PitayaOS Compiler Flags - Optimized for Speed
+# These flags are applied when building PitayaOS
 
 # Native optimization for the build host CPU
 export CFLAGS="-O3 -march=native -pipe -fomit-frame-pointer -funroll-loops"
@@ -92,21 +92,21 @@ export LDFLAGS="-Wl,-O2 -Wl,--as-needed -Wl,-z,relro -Wl,-z,now"
 # Enable LTO (Link Time Optimization) for final binary speed
 export LTO_EXEC_WRAPPER=/usr/bin/true
 EOF
-chmod +x /etc/profile.d/lemonos-compiler-flags.sh
+chmod +x /etc/profile.d/pitayaos-compiler-flags.sh
 success "Flags do compilador configuradas (-O3, -march=native)"
 
 # Configure tmpfs for build tmp space (if enough RAM)
 TOTAL_RAM_GB=$(free -g | awk '/Mem:/ {print $2}')
 if [[ ${TOTAL_RAM_G:-0} -ge 8 ]]; then
     info "Sistema tem ${TOTAL_RAM_G}GB RAM - configurando tmpfs para builds..."
-    mkdir -p /tmp/lemonos-build
-    mount -t tmpfs -o size=4G tmpfs /tmp/lemonos-build 2>/dev/null && success "tmpfs configurado em /tmp/lemonos-build" || warn "Não foi possível montar tmpfs"
+    mkdir -p /tmp/pitayaos-build
+    mount -t tmpfs -o size=4G tmpfs /tmp/pitayaos-build 2>/dev/null && success "tmpfs configurado em /tmp/pitayaos-build" || warn "Não foi possível montar tmpfs"
 fi
 
 # Set up ccache if available (speeds up recompilation)
 if command -v ccache &>/dev/null; then
     info "ccache encontrado - configurando para builds LFS..."
-    CCACHE_DIR=/opt/ccache/lemonos
+    CCACHE_DIR=/opt/ccache/pitayaos
     mkdir -p "$CCACHE_DIR"
     chmod 777 "$CCACHE_DIR"
     export CCACHE_DIR
@@ -123,8 +123,8 @@ mkdir -p /mnt/lfs
 mkdir -p /mnt/lfs/tools
 mkdir -p /mnt/lfs/source
 mkdir -p /mnt/lfs/build
-mkdir -p /home/paula/lemonos/build
-mkdir -p /home/paula/lemonos/lfs-sources
+mkdir -p /home/paula/pitayaos/build
+mkdir -p /home/paula/pitayaos/lfs-sources
 success "Diretórios de build criados"
 
 # Final verification
@@ -140,8 +140,8 @@ echo -e "${BLUE}========================================${NC}"
 echo
 info "Próximos passos:"
 echo "  1. Reinicialize o terminal ou rode: source /etc/profile.d/makeflags.sh"
-echo "  2. source /etc/profile.d/lemonos-compiler-flags.sh"
-echo "  3. Entre na VM e clonado o repo: git clone .../lemonos.git"
+echo "  2. source /etc/profile.d/pitayaos-compiler-flags.sh"
+echo "  3. Entre na VM e clonado o repo: git clone .../pitayaos.git"
 echo "  4. Rode: ./scripts/verify-environment.sh"
 echo "  5. Rode: ./scripts/download-sources.sh"
 echo

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# LemonOS LFS Build Script - Maximum Speed
+# PitayaOS LFS Build Script - Maximum Speed
 # Automates Chapters 5-10 with parallelism optimizations
 # Version: 0.1.0
 
@@ -18,14 +18,14 @@ NC='\033[0m'
 # =============================================================================
 
 # Load versions
-source /home/paula/lemonos/configs/versions.conf 2>/dev/null || true
-source /home/paula/lemonos/configs/build.conf 2>/dev/null || true
+source /home/paula/pitayaos/configs/versions.conf 2>/dev/null || true
+source /home/paula/pitayaos/configs/build.conf 2>/dev/null || true
 
 # Default paths (can be overridden via environment)
 LFS=${LFS:-/mnt/lfs}
 TOOLS=${TOOLS:-${LFS}/tools}
-LFS_SOURCES=${LFS_SOURCES:-/home/paula/lemonos/lfs-sources}
-BUILD_DIR=${BUILD_DIR:-/home/paula/lemonos/build}
+LFS_SOURCES=${LFS_SOURCES:-/home/paula/pitayaos/lfs-sources}
+BUILD_DIR=${BUILD_DIR:-/home/paula/pitayaos/build}
 
 # Maximum parallelism for speed
 NPROC=$(nproc)
@@ -43,7 +43,7 @@ export CC="gcc ${CFLAGS}"
 export CXX="g++ ${CXXFLAGS}"
 
 echo -e "${BLUE}========================================${NC}"
-echo -e "${BLUE}  LemonOS LFS Build Script            ${NC}"
+echo -e "${BLUE}  PitayaOS LFS Build Script            ${NC}"
 echo -e "${BLUE}  Maximum Speed Configuration          ${NC}"
 echo -e "${BLUE}========================================${NC}"
 echo
@@ -115,7 +115,7 @@ phase_sources() {
     mkdir -pv "${LFS_SOURCES}"
 
     # Run download script
-    /home/paula/lemonos/scripts/download-sources.sh
+    /home/paula/pitayaos/scripts/download-sources.sh
 
     success "Fase 2 concluída: Fontes baixadas"
 }
@@ -127,7 +127,7 @@ phase_sources() {
 phase_cross_toolchain() {
     step "Fase 3: Cross Toolchain (Capítulos 5-6)"
 
-    local SCRIPTS_DIR="/home/paula/lemonos/scripts"
+    local SCRIPTS_DIR="/home/paula/pitayaos/scripts"
 
     # Capítulo 5.2: Binutils (pass 1)
     info "Capítulo 5.2: Binutils (pass 1)..."
@@ -168,7 +168,7 @@ phase_cross_toolchain() {
 phase_temporary_system() {
     step "Fase 4: Temporary System (Capítulo 7)"
 
-    local SCRIPTS_DIR="/home/paula/lemonos/scripts"
+    local SCRIPTS_DIR="/home/paula/pitayaos/scripts"
 
     # Run Chapter 7 build script
     info "Executando Chapter 7..."
@@ -184,7 +184,7 @@ phase_temporary_system() {
 phase_final_lfs() {
     step "Fase 5: Final LFS System (Capítulo 8)"
 
-    local SCRIPTS_DIR="/home/paula/lemonos/scripts"
+    local SCRIPTS_DIR="/home/paula/pitayaos/scripts"
 
     # Run Chapter 8 build script (creates chroot script)
     info "Preparando Chapter 8..."
@@ -214,7 +214,7 @@ phase_final_lfs() {
 phase_system_config() {
     step "Fase 6: Configuração do Sistema (Capítulos 9-10)"
 
-    local SCRIPTS_DIR="/home/paula/lemonos/scripts"
+    local SCRIPTS_DIR="/home/paula/pitayaos/scripts"
 
     # Run Chapter 9-10 configuration inside chroot
     info "Configurando sistema (Capítulos 9-10)..."
@@ -250,7 +250,7 @@ main() {
     phase_system_config
 
     echo
-    success "Build LFS concluído! O LemonOS está pronto para boot."
+    success "Build LFS concluído! O PitayaOS está pronto para boot."
 }
 
 main "$@"

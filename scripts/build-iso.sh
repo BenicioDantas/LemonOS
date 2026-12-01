@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# LemonOS ISO Builder
+# PitayaOS ISO Builder
 # Creates bootable ISO with GRUB (UEFI + BIOS)
 # Version: 0.1.0
 
@@ -14,16 +14,16 @@ CYAN='\033[0;36m'
 NC='\033[0m'
 
 # Load versions
-source /home/paula/lemonos/configs/versions.conf 2>/dev/null || true
-source /home/paula/lemonos/configs/build.conf 2>/dev/null || true
+source /home/paula/pitayaos/configs/versions.conf 2>/dev/null || true
+source /home/paula/pitayaos/configs/build.conf 2>/dev/null || true
 
 LFS=${LFS:-/mnt/lfs}
-ISO_DIR=${ISO_DIR:-/home/paula/lemonos/build/iso}
-OUTPUT_ISO=${OUTPUT_ISO:-/home/paula/lemonos/lemonos-${LEMONOS_VERSION}-x86_64.iso}
+ISO_DIR=${ISO_DIR:-/home/paula/pitayaos/build/iso}
+OUTPUT_ISO=${OUTPUT_ISO:-/home/paula/pitayaos/pitayaos-${PITAYAOS_VERSION}-x86_64.iso}
 
 echo -e "${BLUE}========================================${NC}"
-echo -e "${BLUE}  LemonOS ISO Builder                  ${NC}"
-echo -e "${BLUE}  Version: ${LEMONOS_VERSION}                   ${NC}"
+echo -e "${BLUE}  PitayaOS ISO Builder                  ${NC}"
+echo -e "${BLUE}  Version: ${PITAYAOS_VERSION}                   ${NC}"
 echo -e "${BLUE}========================================${NC}"
 echo
 
@@ -44,7 +44,7 @@ create_iso_structure() {
 
     rm -rf "${ISO_DIR}"
     mkdir -p "${ISO_DIR}/boot/grub"
-    mkdir -p "${ISO_DIR}/boot/efi/EFI/lemonos"
+    mkdir -p "${ISO_DIR}/boot/efi/EFI/pitayaos"
     mkdir -p "${ISO_DIR}/boot/efi/EFI/BOOT"
     mkdir -p "${ISO_DIR}/EFI/BOOT"
 
@@ -56,16 +56,16 @@ copy_boot_files() {
     info "Copiando kernel e initramfs..."
 
     # Kernel
-    if [[ -f "/boot/vmlinuz-${KERNEL_VER}-lemonos" ]]; then
-        cp "/boot/vmlinuz-${KERNEL_VER}-lemonos" "${ISO_DIR}/boot/vmlinuz"
+    if [[ -f "/boot/vmlinuz-${KERNEL_VER}-pitayaos" ]]; then
+        cp "/boot/vmlinuz-${KERNEL_VER}-pitayaos" "${ISO_DIR}/boot/vmlinuz"
         success "Kernel copiado"
     else
-        error "Kernel não encontrado: /boot/vmlinuz-${KERNEL_VER}-lemonos"
+        error "Kernel não encontrado: /boot/vmlinuz-${KERNEL_VER}-pitayaos"
     fi
 
     # Initramfs (create if needed)
-    if [[ -f "/boot/initramfs-${KERNEL_VER}-lemonos.img" ]]; then
-        cp "/boot/initramfs-${KERNEL_VER}-lemonos.img" "${ISO_DIR}/boot/initramfs.img"
+    if [[ -f "/boot/initramfs-${KERNEL_VER}-pitayaos.img" ]]; then
+        cp "/boot/initramfs-${KERNEL_VER}-pitayaos.img" "${ISO_DIR}/boot/initramfs.img"
     else
         warn "Initramfs não encontrado - criando básico..."
         create_initramfs
@@ -90,10 +90,10 @@ create_initramfs() {
     fi
 
     # Copy essential modules
-    mkdir -p "${INITRAMFS_DIR}/lib/modules/${KERNEL_VER}-lemonos"
-    cp -r "/lib/modules/${KERNEL_VER}-lemonos/kernel/fs" "${INITRAMFS_DIR}/lib/modules/${KERNEL_VER}-lemonos/" 2>/dev/null || true
-    cp -r "/lib/modules/${KERNEL_VER}-lemonos/kernel/drivers/block" "${INITRAMFS_DIR}/lib/modules/${KERNEL_VER}-lemonos/" 2>/dev/null || true
-    cp -r "/lib/modules/${KERNEL_VER}-lemonos/kernel/drivers/nvme" "${INITRAMFS_DIR}/lib/modules/${KERNEL_VER}-lemonos/" 2>/dev/null || true
+    mkdir -p "${INITRAMFS_DIR}/lib/modules/${KERNEL_VER}-pitayaos"
+    cp -r "/lib/modules/${KERNEL_VER}-pitayaos/kernel/fs" "${INITRAMFS_DIR}/lib/modules/${KERNEL_VER}-pitayaos/" 2>/dev/null || true
+    cp -r "/lib/modules/${KERNEL_VER}-pitayaos/kernel/drivers/block" "${INITRAMFS_DIR}/lib/modules/${KERNEL_VER}-pitayaos/" 2>/dev/null || true
+    cp -r "/lib/modules/${KERNEL_VER}-pitayaos/kernel/drivers/nvme" "${INITRAMFS_DIR}/lib/modules/${KERNEL_VER}-pitayaos/" 2>/dev/null || true
 
     # Create init script
     cat > "${INITRAMFS_DIR}/init" << 'EOF'
@@ -128,8 +128,8 @@ EOF
 
     # Create initramfs
     cd "${INITRAMFS_DIR}"
-    find . | cpio -o -H newc | zstd -c > "/boot/initramfs-${KERNEL_VER}-lemonos.img"
-    cp "/boot/initramfs-${KERNEL_VER}-lemonos.img" "${ISO_DIR}/boot/initramfs.img"
+    find . | cpio -o -H newc | zstd -c > "/boot/initramfs-${KERNEL_VER}-pitayaos.img"
+    cp "/boot/initramfs-${KERNEL_VER}-pitayaos.img" "${ISO_DIR}/boot/initramfs.img"
 
     # Cleanup
     cd /
@@ -161,21 +161,21 @@ insmod font
 insmod gfxterm
 insmod png
 
-# LemonOS Theme
+# PitayaOS Theme
 if loadfont /boot/grub/fonts/unicode.pf2 ; then
     set gfxmode=1024x768
     insmod gfxterm
     terminal_output gfxterm
 fi
 
-menuentry "LemonOS ${LEMONOS_VERSION}" {
-    echo "Carregando LemonOS..."
+menuentry "PitayaOS ${PITAYAOS_VERSION}" {
+    echo "Carregando PitayaOS..."
     linux /boot/vmlinuz root=UUID=ROOT_UUID_PLACEHOLDER ro quiet loglevel=3 mitigations=off nowatchdog module_blacklist=pcspkr
     initrd /boot/initramfs.img
 }
 
-menuentry "LemonOS ${LEMONOS_VERSION} (Recovery)" {
-    echo "Carregando LemonOS (Recovery)..."
+menuentry "PitayaOS ${PITAYAOS_VERSION} (Recovery)" {
+    echo "Carregando PitayaOS (Recovery)..."
     linux /boot/vmlinuz root=UUID=ROOT_UUID_PLACEHOLDER ro single
     initrd /boot/initramfs.img
 }
@@ -194,7 +194,7 @@ copy_grub_efi() {
 
     # GRUB x86_64-efi
     if [[ -f "/usr/lib/grub/x86_64-efi/grubx64.efi" ]]; then
-        cp "/usr/lib/grub/x86_64-efi/grubx64.efi" "${ISO_DIR}/boot/efi/EFI/lemonos/grubx64.efi"
+        cp "/usr/lib/grub/x86_64-efi/grubx64.efi" "${ISO_DIR}/boot/efi/EFI/pitayaos/grubx64.efi"
         cp "/usr/lib/grub/x86_64-efi/grubx64.efi" "${ISO_DIR}/boot/efi/EFI/BOOT/BOOTX64.EFI"
         cp "/usr/lib/grub/x86_64-efi/grubx64.efi" "${ISO_DIR}/EFI/BOOT/BOOTX64.EFI"
         success "GRUB EFI copiado"
@@ -216,9 +216,9 @@ build_iso() {
     xorriso -as mkisofs \
         -iso-level 3 \
         -full-iso9660-filenames \
-        -volid "LEMONOS_${LEMONOS_VERSION}" \
-        -appid "LemonOS ${LEMONOS_VERSION}" \
-        -publisher "LemonOS Project" \
+        -volid "PITAYAOS_${PITAYAOS_VERSION}" \
+        -appid "PitayaOS ${PITAYAOS_VERSION}" \
+        -publisher "PitayaOS Project" \
         -preparer "Built with xorriso" \
         -eltorito-boot boot/grub/i386-pc/eltorito.img \
         -eltorito-catalog boot/grub/boot.cat \
@@ -227,7 +227,7 @@ build_iso() {
         -boot-info-table \
         --eltorito-alt-boot \
         -eltorito-platform efi \
-        -eltorito-boot boot/efi/EFI/lemonos/grubx64.efi \
+        -eltorito-boot boot/efi/EFI/pitayaos/grubx64.efi \
         -no-emul-boot \
         -isohybrid-gpt-basdat \
         -output "${OUTPUT_ISO}" \
